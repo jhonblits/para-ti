@@ -36,7 +36,7 @@
     <div class="base"></div>
   </div>
   <p class="intro" id="intro" tabindex="-1">En Ayacucho, lo más querido se guarda en un retablo. Este lo hice para guardarte a ti.
-    <a href="#flor">Entra, hay más adentro</a></p>
+    <a href="#cancion">Entra, hay más adentro</a></p>
 </header>
 
 <button class="musica" id="musica" type="button" aria-pressed="false" hidden>
@@ -45,6 +45,21 @@
 </button>
 
 <main>
+  <section id="cancion" class="piso violeta">
+    <div class="dos">
+      <div class="marco" id="disco" style="--r:16/9">
+        <img src="fotos/19.webp" alt="Los dos bajo luces azules" width="1200" height="900" loading="lazy">
+        <button type="button" id="ponCancion"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#f-amarilla" x="-50" y="-50" width="100" height="100"/><circle r="22" fill="#fff"/><path fill="#c2124f" d="M-7-12 14 0-7 12Z"/></svg></button>
+      </div>
+      <div>
+        <h2 id="cancionTitulo"></h2>
+        <p class="cuerpo" id="cancionArtista"></p>
+        <p class="frase" id="cancionFrase"></p>
+        <p class="guia"><a id="cancionLink" target="_blank" rel="noopener">Abrirla en YouTube</a></p>
+      </div>
+    </div>
+  </section>
+
   <section id="flor" class="piso retama">
     <div class="dos">
       <div class="flor-caja" id="florCaja">

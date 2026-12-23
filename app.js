@@ -106,7 +106,7 @@ async function musica(si) {
   } else { sonando = false; clearInterval(reloj); audio?.suspend(); }
   $("musica").setAttribute("aria-pressed", sonando);
 }
-$("musica").onclick = () => musica(!sonando);
+$("musica").onclick = () => { if (!sonando) callaCancion(); musica(!sonando); };
 let volver = false;
 document.addEventListener("visibilitychange", () => { if (document.hidden) { volver = sonando; musica(false); } else if (volver) musica(true); });
 
@@ -116,6 +116,19 @@ $("abrir").onclick = () => {
   $("abrir").disabled = true; $("musica").hidden = false; musica(true);
   setTimeout(() => { desde($("retablo"), 40); $("intro").focus({ preventScroll: true }); }, 900);
 };
+
+/* ---------- La canción (reproductor oficial de YouTube) ---------- */
+$("cancionTitulo").textContent = T.cancion.titulo; $("cancionArtista").textContent = T.cancion.artista; $("cancionFrase").textContent = T.cancion.frase;
+$("cancionLink").href = "https://www.youtube.com/watch?v=" + T.cancion.video;
+$("ponCancion").setAttribute("aria-label", "Reproducir " + T.cancion.titulo + ", de " + T.cancion.artista);
+let yt = null;
+$("ponCancion").onclick = () => {
+  musica(false); yt = document.createElement("iframe");
+  yt.src = `https://www.youtube-nocookie.com/embed/${T.cancion.video}?autoplay=1&playsinline=1&rel=0&enablejsapi=1`;
+  yt.title = T.cancion.titulo; yt.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture"; yt.referrerPolicy = "strict-origin-when-cross-origin"; yt.allowFullscreen = true;
+  $("disco").replaceChildren(yt);
+};
+const callaCancion = () => yt?.contentWindow?.postMessage('{"event":"command","func":"pauseVideo","args":""}', "*");
 
 /* ---------- La flor ---------- */
 const DOS = ["#ff8fb1", "#ffe08a", "#d9a7f0", "#8fe0b0", "#bfe3ff", "#9fa0ff", "#ffc21a", "#a9f0ea"];
@@ -176,7 +189,7 @@ T.plaza.forEach(([n, frase], i) => {
   f.querySelector("figcaption").textContent = T.videos[n];
   const v = f.querySelector("video"), b = f.querySelector("button"); b.setAttribute("aria-label", "Reproducir: " + T.videos[n]);
   b.onclick = () => { b.hidden = true; v.controls = true; v.play().catch(() => {}); };
-  v.onplay = () => { musica(false); b.hidden = true; document.querySelectorAll("video").forEach(o => o !== v && o.pause()); };
+  v.onplay = () => { musica(false); callaCancion(); b.hidden = true; document.querySelectorAll("video").forEach(o => o !== v && o.pause()); };
   v.onended = () => { v.controls = false; v.load(); b.hidden = false; };
   $("cine").append(f);
 });

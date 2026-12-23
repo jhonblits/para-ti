@@ -75,6 +75,12 @@ body.cerrado main{display:none}
 .boton.si{background:var(--retama)}
 .boton.no{background:none;color:inherit;border-color:currentColor}
 
+.violeta{background:#6d2596;color:#fff}.violeta .cuerpo{font-size:1.6rem;margin-top:4px}.violeta a{color:var(--retama);font-weight:700}
+.violeta :focus-visible{outline-color:var(--retama)}
+#disco{border-color:var(--retama)}
+#disco button{place-items:end start;padding:3%}#disco button svg{width:clamp(76px,24%,120px)}
+#disco img,#disco iframe{display:block;width:100%;aspect-ratio:var(--r);object-fit:cover;object-position:50% 30%;border:0}
+
 .retama{background:var(--retama)}
 #flor .dos>div:last-child{min-height:15rem}
 .flor-caja{position:relative;width:min(100%,600px);margin:auto}

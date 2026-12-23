@@ -10,6 +10,14 @@ const TEXTOS = {
   // Si lo dejas vacío, WhatsApp le deja elegir a quién mandar el mensaje.
   whatsapp: "",
 
+  // Canción: "video" es el código que va después de "v=" en el link de YouTube
+  cancion: {
+    titulo: "Nunca lo olvides",
+    artista: "Airbag",
+    frase: "Esta te la dedico a ti. Ponle play y sigue mirando.",
+    video: "ue0RP3C1Brg"
+  },
+
   // Flor: cada pétalo es [foto, frase, posición de la foto, zoom]
   petalos: [
     ["23", "Con algo rico al centro de la mesa y dos cucharas.", "62% 60%", 1.25],
