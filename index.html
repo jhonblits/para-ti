@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Yismeth</title>
+<meta name="description" content="Hay algo guardado aquí para ti. Toca para abrir.">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta name="theme-color" content="#c2124f">
+<meta property="og:title" content="Para Yismeth">
+<meta property="og:description" content="Hay algo guardado aquí para ti. Toca para abrir.">
+<meta property="og:image" content="fotos/portada.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-110 -105 220 210'%3E%3Cpath fill='%23c2124f' d='M0 90C-60 45-100 10-100-35-100-75-70-95-45-95-20-95-5-80 0-62 5-80 20-95 45-95 70-95 100-75 100-35 100 10 60 45 0 90Z'/%3E%3C/svg%3E">
+<link rel="preload" href="fuentes/titulos.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body class="cerrado">
+
+<svg id="pinturas" width="0" height="0" aria-hidden="true"></svg>
+
+<header class="portada">
+  <div class="retablo" id="retablo">
+    <div class="copete">
+      <svg viewBox="0 0 400 104" aria-hidden="true" id="copete"></svg>
+      <h1>Para <span data-ella>Yismeth</span></h1>
+    </div>
+    <div class="caja">
+      <div class="interior">
+        <img src="fotos/77.webp" alt="Yismeth sonriendo en un café" width="1500" height="1125">
+        <svg class="guirnalda" id="guirnalda" viewBox="0 0 300 80" aria-hidden="true"></svg>
+      </div>
+      <div class="puerta izq"><svg class="cara" viewBox="0 0 200 555" preserveAspectRatio="none" aria-hidden="true"></svg><svg class="dorso" viewBox="0 0 200 555" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+      <div class="puerta der"><svg class="cara" viewBox="0 0 200 555" preserveAspectRatio="none" aria-hidden="true"></svg><svg class="dorso" viewBox="0 0 200 555" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+      <button class="abrir" id="abrir" type="button">Toca para abrir</button>
+    </div>
+    <div class="base"></div>
+  </div>
+  <p class="intro" id="intro" tabindex="-1">En Ayacucho, lo más querido se guarda en un retablo. Este lo hice para guardarte a ti.
+    <a href="#flor">Entra, hay más adentro</a></p>
+</header>
+
+<button class="musica" id="musica" type="button" aria-pressed="false" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5l11-2v12.5"/><circle cx="6" cy="17.5" r="3"/><circle cx="17" cy="15.5" r="3"/><path class="tacha" d="M3 3l18 18"/></svg>
+  <span>Música</span>
+</button>
+
+<main>
+  <section id="flor" class="piso retama">
+    <div class="dos">
+      <div class="flor-caja" id="florCaja">
+        <svg id="florSvg" viewBox="-200 -200 400 400" role="group" aria-label="Flor de ocho pétalos"></svg>
+        <div class="florfoto"><img id="florFoto" src="fotos/45.webp" alt="" style="object-position:50% 18%"></div>
+      </div>
+      <div>
+        <h2>Te voy a conquistar cada vez que pueda</h2>
+        <p class="guia">Toca un pétalo y te digo cómo.</p>
+        <p class="frase" id="florFrase" aria-live="polite">Son ocho. Ninguno dice «no me quiere».</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pulpito" class="piso pulpo triste">
+    <div class="dos">
+      <div class="volteo" id="volteo">
+        <img src="fotos/67.webp" alt="Yismeth sonriendo con el pulpito celeste" loading="lazy" width="900" height="1200">
+        <img src="fotos/71.webp" alt="Yismeth con el pulpito rosado" loading="lazy" width="900" height="1200">
+      </div>
+      <div>
+        <h2>¿Cómo amaneció el pulpito?</h2>
+        <button type="button" class="pulpobtn" id="pulpobtn" aria-label="Voltear al pulpito">
+          <svg viewBox="0 0 200 170" aria-hidden="true">
+            <path class="piel" d="M100 8c44 0 70 30 70 66 0 16-5 26 2 38 8 13 22 14 20 28-2 12-20 14-34 4-4 14-24 20-34 6-8 14-40 14-48 0-10 14-30 8-34-6-14 10-32 8-34-4-2-14 12-15 20-28 7-12 2-22 2-38C30 38 56 8 100 8Z"/>
+            <circle cx="72" cy="84" r="9"/><circle cx="128" cy="84" r="9"/>
+            <circle class="brillo" cx="75" cy="80" r="3"/><circle class="brillo" cx="131" cy="80" r="3"/>
+            <path class="boca mal" d="M86 112q14-14 28 0M60 66l18 6M140 66l-18 6"/>
+            <path class="boca bien" d="M86 102q14 14 28 0"/>
+          </svg>
+          <span>Tócalo para voltearlo</span>
+        </button>
+        <div aria-live="polite">
+          <p class="frase" id="pulpoTitulo"></p>
+          <p class="cuerpo" id="pulpoTexto"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pintar" class="piso papel">
+    <div class="centro">
+      <h2>A este dibujo le falta color</h2>
+      <p class="guia">Pasa el dedo por encima y píntalo.</p>
+      <div class="lienzo" id="lienzo">
+        <img src="fotos/78.webp" alt="Yismeth pintando con lápices de colores" width="1500" height="1125" loading="lazy">
+        <canvas id="dibujo" width="1200" height="900"></canvas>
+      </div>
+      <div class="lapices" id="lapices" aria-hidden="true"></div>
+      <p class="frase" id="pintarFrase" aria-live="polite"></p>
+      <button type="button" class="boton claro" id="pintarTodo">Píntalo por mí</button>
+    </div>
+  </section>
+
+  <section id="plaza" class="piso noche">
+    <div class="ancho">
+      <h2>Enciende la plaza</h2>
+      <p class="guia">Debajo de cada foco hay una foto a oscuras. Tócala.</p>
+      <div class="luces" id="luces"></div>
+      <p class="frase" id="plazaFrase" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="videos" class="piso naranja">
+    <div class="ancho">
+      <h2>Estos momentos se mueven</h2>
+      <p class="guia">Dales play, con volumen.</p>
+      <div class="cine" id="cine"></div>
+    </div>
+  </section>
+
+  <section id="album" class="piso molle">
+    <div class="ancho">
+      <h2>Mi colección favorita</h2>
+      <p class="guia">Haz clic en una foto y lee lo que pienso cuando la veo.</p>
+      <div class="muro" id="muro"></div>
+      <button type="button" class="boton claro" id="masFotos">Ver más fotos tuyas</button>
+    </div>
+  </section>
+
+  <section id="perdon" class="piso rosa">
+    <div class="dos">
+      <svg id="corazon" viewBox="-135 -128 270 250" role="group" aria-label="Corazón de cerámica en cinco pedacitos"></svg>
+      <div>
+        <h2>También quiero pedirte perdón</h2>
+        <p class="guia" id="perdonGuia">Toca cada pedacito para unirlo.</p>
+        <ul class="disculpas" id="disculpas" aria-live="polite"></ul>
+        <p class="frase" id="perdonFrase" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sincera" class="piso anil">
+    <div class="centro">
+      <h2>Una carta que va en serio</h2>
+      <button type="button" class="sobre" id="sobre">
+        <svg viewBox="0 0 320 210" aria-hidden="true"><path fill="#fff" d="M6 6h308v198H6z"/><path fill="#d9dcf5" d="M6 204 130 100h60l124 104z"/><path fill="#ffc21a" d="M6 6h308L160 128z"/><use href="#f-roja" x="130" y="82" width="60" height="60"/></svg>
+        <span>Toca el sello para leerla</span>
+      </button>
+      <article class="carta" id="cartaSincera" tabindex="-1" hidden>
+        <p><span data-ella>Yismeth</span>, quiero que estés conmigo porque te hace bien, no por costumbre ni por pena.</p>
+        <p>Si un día ya no te sientes bien a mi lado, o sientes que no te hago bien estando en tu vida, sé sincera conmigo. Dímelo como te salga. Te voy a escuchar y voy a respetar lo que decidas, aunque me duela.</p>
+        <p>Tu tranquilidad vale más que tener la razón, y más que mi miedo a perderte.</p>
+        <p class="firma" data-yo>Jhon</p>
+        <h3>¿Cómo te sientes hoy conmigo?</h3>
+        <div class="opciones" id="opciones"></div>
+        <div id="respuesta" aria-live="polite"></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="pregunta" class="piso airampo">
+    <div class="dos">
+      <div class="arco"><img src="fotos/56.webp" alt="Yismeth con una rosa, en el puente de los flamencos que forman un corazón" loading="lazy" width="1125" height="1500"></div>
+      <div>
+        <p class="previa">Hasta los flamencos se pusieron de acuerdo para hacer un corazón, así que aprovecho:</p>
+        <h2 class="grande">¿Quieres ser mi novia?</h2>
+        <p class="cuerpo">Hoy, mañana y cada vez que te lo vuelva a preguntar.</p>
+        <div class="sino">
+          <button type="button" class="boton si" id="si">Sí, quiero</button>
+          <button type="button" class="boton no" id="no">No</button>
+        </div>
+        <p class="frase" id="noFrase" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="final" class="piso fiesta" hidden>
+    <div class="ancho">
+      <h2 class="grande" id="finalTitulo" tabindex="-1">Sabía que aceptarías. Te amo.</h2>
+      <div class="nosotros">
+        <img src="fotos/11.webp" alt="Los dos, un selfie al sol" loading="lazy" width="900" height="1200">
+        <img src="fotos/61.webp" alt="Los dos, elegantes, mirando al cielo" loading="lazy" width="1200" height="900">
+        <img src="fotos/19.webp" alt="Los dos bajo luces azules" loading="lazy" width="1200" height="900">
+        <img src="fotos/37.webp" alt="Los dos, de noche" loading="lazy" width="1200" height="900">
+      </div>
+      <p class="cuerpo">Gracias por cada paseo, cada comida compartida y cada foto en la que salgo feliz sin darme cuenta. Esto no termina aquí: mañana te vuelvo a conquistar.</p>
+      <p class="firma" data-yo>Jhon</p>
+      <p><a class="boton si" id="avisar" target="_blank" rel="noopener">Contárselo por WhatsApp</a></p>
+      <button type="button" class="boton claro" id="masFlores">Lanzar más flores</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="visor" aria-label="Foto ampliada">
+  <figure><img id="visorFoto" alt=""><figcaption id="visorFrase"></figcaption></figure>
+  <div class="mandos">
+    <button type="button" class="boton claro" id="antes">Anterior</button>
+    <button type="button" class="boton claro" id="cerrar">Cerrar</button>
+    <button type="button" class="boton claro" id="sigue">Siguiente</button>
+  </div>
+</dialog>
+
+<dialog id="error" aria-labelledby="errorTitulo">
+  <div class="barra"><span></span><span></span><span></span></div>
+  <h3 id="errorTitulo">Error 404: «No» no encontrado</h3>
+  <p>Busqué esa respuesta en todo mi corazón y solo encontré tu nombre.</p>
+  <div class="sino">
+    <button type="button" class="boton si" id="reintentar">Volver a la pregunta</button>
+    <button type="button" class="boton no" id="enserio">Es en serio</button>
+  </div>
+</dialog>
+
+<canvas id="petalos" aria-hidden="true"></canvas>
+<script src="textos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

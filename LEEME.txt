@@ -1,0 +1,26 @@
+CÓMO SUBIR LA PÁGINA A GITHUB (gratis, desde el navegador)
+
+1. Descomprime el archivo zip en tu computadora.
+2. Entra a github.com, inicia sesión y crea un repositorio nuevo (New repository).
+   Ponle un nombre corto, por ejemplo: para-ti
+   Márcalo como Public y pulsa Create repository.
+3. Pulsa "uploading an existing file".
+4. Abre la carpeta yismeth-web, selecciona TODO lo que hay adentro
+   (index.html, estilos.css, app.js, textos.js y las carpetas fotos,
+   videos y fuentes) y arrástralo a GitHub. Espera a que termine de cargar
+   y pulsa Commit changes.
+   Importante: index.html debe quedar suelto, no dentro de otra carpeta.
+5. Ve a Settings, luego Pages. En Branch elige "main" y "/ (root)", y pulsa Save.
+6. En uno o dos minutos tu link será:
+   https://TU-USUARIO.github.io/para-ti/
+
+CÓMO CAMBIAR LAS FRASES
+Abre textos.js con el Bloc de notas. Ahí están el nombre, tu firma, tu número de
+WhatsApp y las frases de cada juego. Cambia solo lo que está entre comillas.
+El texto de la carta sincera, los títulos y el mensaje final están en index.html.
+
+PRIVACIDAD
+En una cuenta gratuita de GitHub, el repositorio y la página son públicos:
+quien tenga el link puede ver las fotos y los videos. La página pide a los
+buscadores que no la muestren, y a las fotos se les quitó la ubicación.
+Si un día quieres quitarla, borra el repositorio en Settings, Delete this repository.
